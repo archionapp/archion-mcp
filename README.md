@@ -17,14 +17,14 @@ Add to `~/.claude/claude_desktop_config.json`:
 
 ```json
 {
-  "mcpServers": {
-    "archion": {
-      "url": "https://archionapp.com/api/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
-    }
-  }
+	"mcpServers": {
+		"archion": {
+			"url": "https://archionapp.com/api/mcp",
+			"headers": {
+				"Authorization": "Bearer YOUR_API_KEY"
+			}
+		}
+	}
 }
 ```
 
@@ -44,15 +44,15 @@ Add to `.vscode/mcp.json` in your project:
 
 ```json
 {
-  "servers": {
-    "archion": {
-      "type": "http",
-      "url": "https://archionapp.com/api/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
-    }
-  }
+	"servers": {
+		"archion": {
+			"type": "http",
+			"url": "https://archionapp.com/api/mcp",
+			"headers": {
+				"Authorization": "Bearer YOUR_API_KEY"
+			}
+		}
+	}
 }
 ```
 
@@ -62,41 +62,67 @@ Add to `~/.windsurf/mcp_config.json`:
 
 ```json
 {
-  "mcpServers": {
-    "archion": {
-      "serverUrl": "https://archionapp.com/api/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
-    }
-  }
+	"mcpServers": {
+		"archion": {
+			"serverUrl": "https://archionapp.com/api/mcp",
+			"headers": {
+				"Authorization": "Bearer YOUR_API_KEY"
+			}
+		}
+	}
 }
 ```
 
 ## Available Tools
 
-| Tool | Description |
-|------|-------------|
-| `list_goals` | List all goals with progress summary |
-| `get_goal_detail` | Get a goal with all phases and tasks |
-| `get_pending_tasks` | Get incomplete tasks, optionally filtered by goal |
-| `complete_task` | Mark a task as done |
-| `uncomplete_task` | Mark a task as not done |
-| `report_blocker` | Report a blocker on a task |
-| `clear_blocker` | Clear a blocker from a task |
-| `export_goal_markdown` | Export a goal as markdown |
-| `add_task` | Add a new task to a phase |
+| Tool                   | Description                                         |
+| ---------------------- | --------------------------------------------------- |
+| `list_goals`           | List all goals with progress summary                |
+| `list_team_goals`      | List all team goals from organizations              |
+| `get_goal_detail`      | Get a goal with all phases and tasks                |
+| `create_goal`          | Create a goal with phases, tasks, and optional approach |
+| `get_pending_tasks`    | Get incomplete tasks, optionally filtered by goal   |
+| `add_task`             | Add a new task to a phase                           |
+| `assign_task`          | Assign a task to a team member                      |
+| `complete_task`        | Mark a task as done with optional result summary    |
+| `update_task_result`   | Update the result/output of a completed task        |
+| `uncomplete_task`      | Mark a task as not done                             |
+| `report_blocker`       | Report a blocker on a task                          |
+| `clear_blocker`        | Clear a blocker from a task                         |
+| `get_task_context`     | Get a full mission briefing context for a goal      |
+| `export_goal_markdown` | Export a goal as a markdown document                |
+| `get_analytics`        | Get productivity analytics (velocity, rates, etc.)  |
+| `get_blockers_summary` | Get a summary of all active blockers across goals   |
+| `search_tasks`         | Search tasks by keyword across all goals            |
+| `get_activity_log`     | Get recent agent activity log                       |
 
 ## Example Prompts
 
 Once connected, try these in your AI assistant:
 
-- *"What are my current goals?"*
-- *"Show me my pending tasks"*
-- *"Mark task X as done"*
-- *"What tasks have blockers?"*
-- *"Export my goal as markdown"*
-- *"Add a task 'Write unit tests' to the Development phase"*
+- _"What are my current goals?"_
+- _"Show me my pending tasks"_
+- _"Mark task X as done"_
+- _"What tasks have blockers?"_
+- _"Export my goal as markdown"_
+- _"Add a task 'Write unit tests' to the Development phase"_
+- _"Create a goal to launch a SaaS with approach: use Next.js + Supabase"_
+- _"Show me my productivity analytics"_
+- _"Search for tasks related to 'auth'"_
+
+## Strategic Approach
+
+Goals can include an optional **approach** — a strategic guideline that shapes how tasks are generated and how AI agents work on the goal.
+
+When you create a goal with an approach (e.g., _"Use Next.js + Supabase, focus on SEO first"_), this context is:
+
+1. **Passed to the AI planner** — generated phases and tasks will follow the chosen strategy
+2. **Included in `get_task_context`** — agents reading the mission briefing will see the approach and work within its boundaries
+3. **Stored permanently** — the approach acts as persistent agent instructions (like a lightweight "Fat Skill")
+
+You can set an approach via:
+- The dashboard UI (Step 2 of goal creation, with AI-suggested options)
+- The `create_goal` MCP tool (`approach` parameter)
 
 ## REST API
 
@@ -159,10 +185,10 @@ curl -H "Authorization: Bearer YOUR_API_KEY" \
 ## API Key Limits
 
 | Plan | API Keys |
-|------|----------|
-| Free | — |
-| Pro | 2 |
-| Team | 10 |
+| ---- | -------- |
+| Free | —        |
+| Pro  | 2        |
+| Team | 10       |
 
 ## Links
 
